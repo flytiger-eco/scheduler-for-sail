@@ -1,0 +1,27 @@
+name: Spell Check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  misspell:
+    name: misspell (BSD-3-Clause)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+          cache: true
+      # misspell is BSD-3-Clause licensed (permissive, no GPL copyleft),
+      # used as a standalone CI tool. vendor/ is third-party and excluded.
+      - name: Install misspell
+        run: go install github.com/client9/misspell/cmd/misspell@v0.3.4
+      - name: Check spelling
+        run: misspell -error pkg cmd test deploy hack Makefile Dockerfile .github

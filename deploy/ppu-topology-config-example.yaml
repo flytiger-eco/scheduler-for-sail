@@ -1,0 +1,35 @@
+# Example PPU partition table consumed by the ppuscheduling plugin.
+# The model key must match the node label t-head.com/ppu-name
+# (or t-head.com/ppu-model). Nodes whose model has no entry here
+# fall back to plain binpack/spread whole-card allocation.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ppu-topology-config
+  namespace: kube-system
+data:
+  DeviceManagerConf: |
+    {
+      "gpu": {
+        "modelsToPartitionTable": {
+          "PPU-810E": {
+            "2": [
+              {"minors": [0, 1], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [2, 3], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [4, 5], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [6, 7], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [0, 4], "allocationScore": 50},
+              {"minors": [1, 5], "allocationScore": 50}
+            ],
+            "4": [
+              {"minors": [0, 1, 2, 3], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [4, 5, 6, 7], "allocationScore": 100, "ringBusBandwidth": "200Gi"},
+              {"minors": [0, 1, 4, 5], "allocationScore": 50}
+            ],
+            "8": [
+              {"minors": [0, 1, 2, 3, 4, 5, 6, 7], "allocationScore": 100, "ringBusBandwidth": "200Gi"}
+            ]
+          }
+        }
+      }
+    }

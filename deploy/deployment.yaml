@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scheduler-for-sail
+  namespace: kube-system
+  labels:
+    app: scheduler-for-sail
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scheduler-for-sail
+  template:
+    metadata:
+      labels:
+        app: scheduler-for-sail
+    spec:
+      serviceAccountName: scheduler-for-sail
+      priorityClassName: system-cluster-critical
+      tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/master
+        operator: Exists
+        effect: NoSchedule
+      containers:
+      - name: scheduler-for-sail
+        image: scheduler-for-sail:latest
+        imagePullPolicy: IfNotPresent
+        command:
+        - /usr/local/bin/kube-scheduler
+        - --config=/etc/scheduler-for-sail/scheduler-config.yaml
+        # GenericWorkload (Beta in 1.37, default off) enables the native
+        # Workload/PodGroup APIs and the in-tree GangScheduling plugin.
+        - --feature-gates=GenericWorkload=true
+        - --v=4
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        volumeMounts:
+        - name: config
+          mountPath: /etc/scheduler-for-sail
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: scheduler-for-sail-config

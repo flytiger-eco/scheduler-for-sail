@@ -1,0 +1,38 @@
+scheduler-for-sail
+Copyright 2026 flytiger
+
+This product includes software derived from the Koordinator project
+(https://github.com/koordinator-sh/koordinator), licensed under the
+Apache License, Version 2.0.
+
+Copyright 2022 The Koordinator Authors.
+
+The following files contain code derived from Koordinator
+(pkg/scheduler/plugins/deviceshare), modified by flytiger:
+
+  - pkg/ppuscheduling/types.go
+      Derived from: allocator_gpu.go, allocator_gpu_helper.go,
+                    apis/extension/device.go
+      Contains: GPUPartition, GPUPartitionTable, GPUPartitionIndexer,
+                PartitionsOfAllocationScore, hashMinors,
+                GetGPUPartitionIndexer, GetDeviceConfig,
+                GetGPUPartitionSpec, GetGPUPartitionModelFromNode,
+                GPUPartitionSpec, GPUPartitionAllocatePolicy
+      Modifications: resource names and annotations renamed from
+                     koordinator.sh/aliyun.accelerator to t-head.com;
+                     dead code removed (ModelsToDefaultVMDriverVersion,
+                     GetPartitionTable); import aliases changed;
+                     new original code added (PPUPodState, ContainerIndex,
+                     pod request extraction, whole-card accounting).
+
+  - pkg/ppuscheduling/allocation.go
+      Derived from: allocator_gpu.go
+      Contains: selectPartitionByBinPack, partitionOfBinPackScore
+      Modifications: type references inlined (apiext.GPUPartitionTable
+                     -> GPUPartitionTable); new original code added
+                     (freeCards, splitCardsForContainers, AllocationInfo,
+                     TopologyGPUs, tryAllocateByTopology,
+                     checkPartitionCapacity).
+
+All other files in this repository are original works of flytiger,
+licensed under the Apache License, Version 2.0.

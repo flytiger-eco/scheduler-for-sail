@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scheduler-for-sail-config
+  namespace: kube-system
+data:
+  scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    # NOTE: run kube-scheduler with --feature-gates=GenericWorkload=true
+    # (Beta in 1.37, default off). That gate enables the native
+    # Workload/PodGroup APIs and auto-adds the in-tree GangScheduling plugin
+    # to MultiPoint. QueueSort stays at the default PrioritySort.
+    leaderElection:
+      leaderElect: true
+      resourceNamespace: kube-system
+      resourceName: scheduler-for-sail
+    profiles:
+    - schedulerName: scheduler-for-sail
+      plugins:
+        multiPoint:
+          enabled:
+          - name: ppuscheduling
+          - name: GangScheduling
+      pluginConfig:
+      - name: ppuscheduling
+        args:
+          strategy: binpack
