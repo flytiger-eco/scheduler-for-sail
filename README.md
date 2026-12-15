@@ -79,7 +79,7 @@ Manifests live in [`deploy/`](deploy):
 kubectl apply -f deploy/rbac.yaml
 
 # 2. Scheduler config: KubeSchedulerConfiguration enabling the ppuscheduling
-#    and GangScheduling plugins under the "scheduler-for-sail" profile.
+#    plugin under the "scheduler-for-sail" profile.
 kubectl apply -f deploy/scheduler-config.yaml
 
 # 3. (Optional) partition table for topology-aware allocation.
@@ -99,7 +99,7 @@ and `--feature-gates=GenericWorkload=true`.
 | Field | Value | Purpose |
 |---|---|---|
 | `schedulerName` | `scheduler-for-sail` | Pods opt in via `spec.schedulerName` |
-| `plugins.multiPoint.enabled` | `ppuscheduling`, `GangScheduling` | Whole-card PPU scheduling + native gang scheduling |
+| `plugins.multiPoint.enabled` | `ppuscheduling` | Whole-card PPU scheduling; the native `GangScheduling` plugin is auto-added by the `GenericWorkload` feature gate |
 | `pluginConfig[].args.strategy` | `binpack` \| `spread` | Default node-level placement strategy (`binpack` if absent) |
 
 Run the scheduler with `--feature-gates=GenericWorkload=true` (Beta in 1.37,

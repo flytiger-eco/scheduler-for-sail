@@ -254,7 +254,6 @@ profiles:
     multiPoint:
       enabled:
       - name: ppuscheduling
-      - name: GangScheduling
   pluginConfig:
   - name: ppuscheduling
     args:

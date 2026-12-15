@@ -9,8 +9,9 @@ data:
     kind: KubeSchedulerConfiguration
     # NOTE: run kube-scheduler with --feature-gates=GenericWorkload=true
     # (Beta in 1.37, default off). That gate enables the native
-    # Workload/PodGroup APIs and auto-adds the in-tree GangScheduling plugin
-    # to MultiPoint. QueueSort stays at the default PrioritySort.
+    # Workload/PodGroup APIs and auto-adds the in-tree GangScheduling
+    # plugin to MultiPoint, so it needs no explicit entry below.
+    # QueueSort stays at the default PrioritySort.
     leaderElection:
       leaderElect: true
       resourceNamespace: kube-system
@@ -21,7 +22,6 @@ data:
         multiPoint:
           enabled:
           - name: ppuscheduling
-          - name: GangScheduling
       pluginConfig:
       - name: ppuscheduling
         args:
