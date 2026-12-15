@@ -43,9 +43,6 @@ the `PreFilter`, `Filter`, `PreScore`, `Score`, `Reserve`/`Unreserve` and
 - **Reserve / PreBind** — assumes the allocation in the inflight table, then
   persists it as an allocation annotation on the pod at PreBind.
 
-Gang scheduling is provided by the native `GangScheduling` plugin, auto-added to
-`MultiPoint` when the `GenericWorkload` feature gate is on.
-
 ## Requirements
 
 - Kubernetes >= 1.37 (built against `k8s.io/kubernetes` v1.37.3).
@@ -104,8 +101,9 @@ and `--feature-gates=GenericWorkload=true`.
 
 Run the scheduler with `--feature-gates=GenericWorkload=true` (Beta in 1.37,
 default off). The gate enables the native `Workload`/`PodGroup` APIs and
-auto-adds the in-tree `GangScheduling` plugin to `MultiPoint`. `QueueSort` stays
-at the default `PrioritySort`.
+auto-adds the in-tree `GangScheduling` plugin to `MultiPoint`, so gang
+scheduling needs no profile entry. `QueueSort` stays at the default
+`PrioritySort`.
 
 ### Pod / node contract
 
@@ -113,7 +111,9 @@ at the default `PrioritySort`.
 |---|---|---|
 | Extended resource | `t-head.com/ppu` | Whole SAIL cards requested in pod `resources.limits` and advertised in node `capacity`/`allocatable` |
 | Pod annotation | `t-head.com/ppu-partition-spec` | Optional partition request: `{"allocatePolicy":"BestEffort"\|"Restricted","ringBusBandwidth":"<quantity>"}` |
-| Pod annotation | `t-head.com/ppu-assigned` | Set by the scheduler at PreBind to record the committed allocation |
+| Pod annotation | `t-head.com/ppu-allocation` | Set by the scheduler at PreBind; records the committed whole-card allocation (card minors per container) and survives scheduler restarts |
+| Pod annotation | `t-head.com/ppu-assume-time` | Set by the scheduler at PreBind; records the assume timestamp (nanoseconds) |
+| Pod annotation | `t-head.com/ppu-assigned` | Set to `"false"` by the scheduler at PreBind; a downstream component (e.g. the device plugin) may flip it to `"true"` once the cards are attached |
 | Node label | `t-head.com/ppu-name` | SAIL model name (preferred), used to look up the partition table |
 | Node label | `t-head.com/ppu-model` | SAIL model name (fallback when `ppu-name` is absent) |
 | Node label | `node.gpu.placement` | Per-node override of the placement strategy: `binpack` \| `spread` |
