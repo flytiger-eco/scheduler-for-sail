@@ -19,7 +19,7 @@ The following files contain code derived from Koordinator
                 GetGPUPartitionSpec, GetGPUPartitionModelFromNode,
                 GPUPartitionSpec, GPUPartitionAllocatePolicy
       Modifications: resource names and annotations renamed from
-                     koordinator.sh/aliyun.accelerator to t-head.com;
+                     koordinator.sh/aliyun.accelerator to t-head.cn;
                      dead code removed (ModelsToDefaultVMDriverVersion,
                      GetPartitionTable); import aliases changed;
                      new original code added (PPUPodState, ContainerIndex,

@@ -1,6 +1,6 @@
 # Example PPU partition table consumed by the ppuscheduling plugin.
-# The model key must match the node label t-head.com/ppu-name
-# (or t-head.com/ppu-model). Nodes whose model has no entry here
+# The model key must match the node label t-head.cn/ppu_name
+# (or t-head.cn/ppu_model). Nodes whose model has no entry here
 # fall back to plain binpack/spread whole-card allocation.
 apiVersion: v1
 kind: ConfigMap

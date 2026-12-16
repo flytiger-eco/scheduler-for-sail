@@ -97,10 +97,10 @@ func TestPPUPreFilter(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -253,10 +253,10 @@ func TestPPUPreScore(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -290,10 +290,10 @@ func TestPPUReserve(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -331,10 +331,10 @@ func TestPPUUnreserve(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -448,10 +448,10 @@ func TestPPUPreFilterExtensionsAddRemovePod(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -484,10 +484,10 @@ func TestPPUPreFilterExtensionsAddRemovePod(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -537,10 +537,10 @@ func TestPPUFilter(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -644,10 +644,10 @@ func TestPPUAllocatePodResource(t *testing.T) {
 					Name: "container-1",
 					Resources: v1.ResourceRequirements{
 						Requests: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 						Limits: v1.ResourceList{
-							"t-head.com/ppu": resource.MustParse("1"),
+							"t-head.cn/ppu": resource.MustParse("1"),
 						},
 					},
 				},
@@ -1144,7 +1144,7 @@ func TestHasPPURequest(t *testing.T) {
 		},
 		{
 			name:       "non-empty pod request",
-			podRequest: map[v1.ResourceName]int{"t-head.com/ppu": 1},
+			podRequest: map[v1.ResourceName]int{"t-head.cn/ppu": 1},
 			expected:   true,
 		},
 	}
@@ -1208,7 +1208,7 @@ func TestContainersRequestResourcesAreTheSame(t *testing.T) {
 			name: "single container request",
 			containerRequestResources: map[ContainerIndex]v1.ResourceList{
 				0: {
-					"t-head.com/ppu": *resource.NewQuantity(1, resource.DecimalSI),
+					"t-head.cn/ppu": *resource.NewQuantity(1, resource.DecimalSI),
 				},
 			},
 			expected: true,
@@ -1217,10 +1217,10 @@ func TestContainersRequestResourcesAreTheSame(t *testing.T) {
 			name: "multiple containers with same resources",
 			containerRequestResources: map[ContainerIndex]v1.ResourceList{
 				0: {
-					"t-head.com/ppu": *resource.NewQuantity(1, resource.DecimalSI),
+					"t-head.cn/ppu": *resource.NewQuantity(1, resource.DecimalSI),
 				},
 				1: {
-					"t-head.com/ppu": *resource.NewQuantity(1, resource.DecimalSI),
+					"t-head.cn/ppu": *resource.NewQuantity(1, resource.DecimalSI),
 				},
 			},
 			expected: true,
@@ -1229,7 +1229,7 @@ func TestContainersRequestResourcesAreTheSame(t *testing.T) {
 			name: "multiple containers with different resources",
 			containerRequestResources: map[ContainerIndex]v1.ResourceList{
 				0: {
-					"t-head.com/ppu": *resource.NewQuantity(1, resource.DecimalSI),
+					"t-head.cn/ppu": *resource.NewQuantity(1, resource.DecimalSI),
 				},
 				1: {
 					"amd.com/gpu": *resource.NewQuantity(1, resource.DecimalSI),
@@ -1574,30 +1574,30 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 		verifyResult func(t *testing.T, pod *v1.Pod)
 	}{
 		{
-			name: "t-head.com_ppu single card should be scheduled",
-			node: st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj(),
+			name: "t-head.cn_ppu single card should be scheduled",
+			node: st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj(),
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")}},
 			}}).Obj(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				requireWholeCards(t, pod, 1, 8)
 			},
 		},
 		{
-			name: "t-head.com_ppu, node has existing shared pod should avoid busy device",
-			node: st.MakeNode().Name("node-2").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj(),
+			name: "t-head.cn_ppu, node has existing shared pod should avoid busy device",
+			node: st.MakeNode().Name("node-2").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj(),
 			existingPods: []*v1.Pod{
 				st.MakePod().Name("pod-0").Namespace("default").Node("node-2").Containers([]v1.Container{{
-					Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")},
-						Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")}},
+					Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")},
+						Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")}},
 				}}).Annotations(map[string]string{
 					GPUTopologyAllocationKey: `{"allocatedGPUs":{"0":["1"]},"visibleGPUs":["1"],"assigned":true}`,
 				}).Obj(),
 			},
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")}},
 			}}).Obj(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				// device 1 already holds a whole card from the existing pod, so the
@@ -1607,30 +1607,30 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 			},
 		},
 		{
-			name: "t-head.com_ppu, insufficient whole cards",
-			node: st.MakeNode().Name("node-2").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "4"}).Obj(),
+			name: "t-head.cn_ppu, insufficient whole cards",
+			node: st.MakeNode().Name("node-2").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "4"}).Obj(),
 			existingPods: []*v1.Pod{
 				st.MakePod().Name("pod-0").Namespace("default").Node("node-2").Containers([]v1.Container{{
-					Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")},
-						Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")}},
+					Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")},
+						Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")}},
 				}}).Annotations(map[string]string{
 					GPUTopologyAllocationKey: `{"allocatedGPUs":{"0":["0","1","2","3"]},"visibleGPUs":["0","1","2","3"],"assigned":true}`,
 				}).Obj(),
 			},
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("1")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("1")}},
 			}}).Obj(),
 			expectFilterFailed: true,
 		},
 		{
-			name: "t-head.com_ppu should be scheduled",
-			node: st.MakeNode().Name("node-1").Label("t-head.com/ppu-model", "PPU-ZW810E").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "16"}).Obj(),
+			name: "t-head.cn_ppu should be scheduled",
+			node: st.MakeNode().Name("node-1").Label("t-head.cn/ppu_model", "PPU-ZW810E").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "16"}).Obj(),
 			cm: &v1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: DevicePluginsConfigName, Namespace: DevicePluginsConfigNamespace},
 				Data: map[string]string{DeviceManagerConfigKey: ppudata}},
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("4")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("4")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("4")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("4")}},
 			}}).Obj(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				// with the topology config loaded, the 4 cards must come from one
@@ -1649,30 +1649,30 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 			},
 		},
 		{
-			name: "t-head.com_ppu without topology config should fallback to normal allocation",
-			node: st.MakeNode().Name("node-1").Label("t-head.com/ppu-model", "PPU-ZW810E").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj(),
+			name: "t-head.cn_ppu without topology config should fallback to normal allocation",
+			node: st.MakeNode().Name("node-1").Label("t-head.cn/ppu_model", "PPU-ZW810E").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj(),
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("4")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("4")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("4")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("4")}},
 			}}).Obj(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				requireWholeCards(t, pod, 4, 8)
 			},
 		},
 		{
-			name: "t-head.com_ppu without model label should fallback to normal allocation",
-			node: st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj(),
+			name: "t-head.cn_ppu without model label should fallback to normal allocation",
+			node: st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj(),
 			toSchedulePod: st.MakePod().Name("test-pod").Namespace("default").Containers([]v1.Container{{
-				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse("2")},
-					Limits: v1.ResourceList{"t-head.com/ppu": resource.MustParse("2")}},
+				Resources: v1.ResourceRequirements{Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("2")},
+					Limits: v1.ResourceList{"t-head.cn/ppu": resource.MustParse("2")}},
 			}}).Obj(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				requireWholeCards(t, pod, 2, 8)
 			},
 		},
 		{
-			name:          "t-head.com_ppu init 2 cards + app containers 1/3 cards, totalCards=4, init reuses cards",
-			node:          st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj(),
+			name:          "t-head.cn_ppu init 2 cards + app containers 1/3 cards, totalCards=4, init reuses cards",
+			node:          st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj(),
 			toSchedulePod: makeHeterogeneousPPUPod(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				allocation := &AllocationInfo{}
@@ -1697,7 +1697,7 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 				// (init/app reuse must not double count). Rebuild the ledger from
 				// a snapshot carrying the committed (annotated) pod.
 				ni := framework.NewNodeInfo(pod)
-				ni.SetNode(st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "8"}).Obj())
+				ni.SetNode(st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "8"}).Obj())
 				busy := 0
 				for _, dev := range plg.ledgerFromNodeInfo(ni).GetAllDevices() {
 					if dev.GetAvailableResources() == 0 {
@@ -1709,8 +1709,8 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 			},
 		},
 		{
-			name:          "t-head.com_ppu init request larger than app sum drives totalCards=3",
-			node:          st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "4"}).Obj(),
+			name:          "t-head.cn_ppu init request larger than app sum drives totalCards=3",
+			node:          st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "4"}).Obj(),
 			toSchedulePod: makeInitHeavyPPUPod(),
 			verifyResult: func(t *testing.T, pod *v1.Pod) {
 				allocation := &AllocationInfo{}
@@ -1723,7 +1723,7 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 				require.Equal(t, 3, visible.Len())
 				require.True(t, visible.HasAll(allocation.AllocatedGPUs[0]...))
 				ni := framework.NewNodeInfo(pod)
-				ni.SetNode(st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.com/ppu": "4"}).Obj())
+				ni.SetNode(st.MakeNode().Name("node-1").Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": "4"}).Obj())
 				busy := 0
 				for _, dev := range plg.ledgerFromNodeInfo(ni).GetAllDevices() {
 					if dev.GetAvailableResources() == 0 {
@@ -1803,7 +1803,7 @@ func TestPPUInDifferentEnvironment(t *testing.T) {
 
 const (
 	testPPUModel      = "PPU-ZW810E"
-	testPPUModelLabel = "t-head.com/ppu-model"
+	testPPUModelLabel = "t-head.cn/ppu_model"
 	testPPUCards      = 16
 	testPPURequest    = 4
 )
@@ -1843,7 +1843,7 @@ func buildPPUTopologyConfigMap(t *testing.T) *v1.ConfigMap {
 func makePPUNode() *v1.Node {
 	return st.MakeNode().Name("ppu-node").
 		Label(testPPUModelLabel, testPPUModel).
-		Capacity(map[v1.ResourceName]string{"t-head.com/ppu": strconv.Itoa(testPPUCards)}).
+		Capacity(map[v1.ResourceName]string{"t-head.cn/ppu": strconv.Itoa(testPPUCards)}).
 		Obj()
 }
 
@@ -1851,8 +1851,8 @@ func makePPUPod() *v1.Pod {
 	return st.MakePod().Name("ppu-pod").Namespace("default").
 		Containers([]v1.Container{{
 			Resources: v1.ResourceRequirements{
-				Requests: v1.ResourceList{"t-head.com/ppu": resource.MustParse(strconv.Itoa(testPPURequest))},
-				Limits:   v1.ResourceList{"t-head.com/ppu": resource.MustParse(strconv.Itoa(testPPURequest))},
+				Requests: v1.ResourceList{"t-head.cn/ppu": resource.MustParse(strconv.Itoa(testPPURequest))},
+				Limits:   v1.ResourceList{"t-head.cn/ppu": resource.MustParse(strconv.Itoa(testPPURequest))},
 			},
 		}}).Obj()
 }
@@ -1979,7 +1979,7 @@ func requirePPUAnnotations(t *testing.T, pod *v1.Pod) []string {
 }
 
 // TestPPUSchedulingBehavior covers the two scheduling paths a pod requesting
-// t-head.com/ppu can take, and asserts that both leave the same ppuscheduling
+// t-head.cn/ppu can take, and asserts that both leave the same ppuscheduling
 // bookkeeping on the pod:
 //
 //  1. the ppu-topology-config ConfigMap is present, so allocation must honor one

@@ -35,15 +35,15 @@ import (
 // and also the ledger resource name: the device ledger is modeled in whole cards
 // (1 unit per card), so no percentage conversion is involved. Nodes advertise
 // their card count under this same resource name in capacity.
-const PPUResourceName = "t-head.com/ppu"
+const PPUResourceName = "t-head.cn/ppu"
 
 const PPUStateKeyNamespace = "ppuscheduling"
 
 const (
 	// PPUAnnoAssignFlag represents the pod is assigned or not
-	PPUAnnoAssignFlag = "t-head.com/ppu-assigned"
+	PPUAnnoAssignFlag = "t-head.cn/ppu-assigned"
 	// PPUAnnoAssumeTimeFlag represents the assume time of pod
-	PPUAnnoAssumeTimeFlag = "t-head.com/ppu-assume-time"
+	PPUAnnoAssumeTimeFlag = "t-head.cn/ppu-assume-time"
 )
 
 func GetPodStateKey() fwk.StateKey {
@@ -208,7 +208,7 @@ func getContainersRequest(containers []v1.Container) (map[ContainerIndex]v1.Reso
 }
 
 // NodeCardCount returns the number of GPU cards a node exposes, read directly
-// from the t-head.com/ppu capacity.
+// from the t-head.cn/ppu capacity.
 func NodeCardCount(capacity v1.ResourceList) int64 {
 	if v, ok := capacity[PPUResourceName]; ok && v.Value() > 0 {
 		return v.Value()
@@ -332,7 +332,7 @@ const (
 )
 
 func GetGPUPartitionSpec(annotations map[string]string) (*GPUPartitionSpec, error) {
-	val, ok := annotations["t-head.com/ppu-partition-spec"]
+	val, ok := annotations["t-head.cn/ppu-partition-spec"]
 	if !ok {
 		return nil, nil
 	}
@@ -348,10 +348,10 @@ func GetGPUPartitionSpec(annotations map[string]string) (*GPUPartitionSpec, erro
 }
 
 func GetGPUPartitionModelFromNode(node *v1.Node) string {
-	if pn, ok := node.Labels["t-head.com/ppu-name"]; ok {
+	if pn, ok := node.Labels["t-head.cn/ppu_name"]; ok {
 		return pn
 	}
-	return node.Labels["t-head.com/ppu-model"]
+	return node.Labels["t-head.cn/ppu_model"]
 }
 
 func GetPPUPodState(cycleState fwk.CycleState) (*PPUPodState, error) {

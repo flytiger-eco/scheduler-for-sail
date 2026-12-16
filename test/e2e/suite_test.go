@@ -31,7 +31,7 @@ Architecture:
     is launched as a subprocess against that kubeconfig with
     --feature-gates=GenericWorkload=true.
   - Tests create fake Nodes (status.capacity/allocatable carry
-    t-head.com/ppu), native scheduling.k8s.io/v1beta1 PodGroups
+    t-head.cn/ppu), native scheduling.k8s.io/v1beta1 PodGroups
     (Spec.SchedulingPolicy.Gang.MinCount) and PPU pods joined to a group via
     pod.Spec.SchedulingGroup.PodGroupName, then poll the apiserver for binding
     (pod.Spec.NodeName) and the allocation annotation.
@@ -323,7 +323,7 @@ func newNamespace(t *testing.T) string {
 }
 
 // createPPUNode creates a Node and patches its status so that it advertises
-// `cards` whole PPU cards under t-head.com/ppu in capacity/allocatable.
+// `cards` whole PPU cards under t-head.cn/ppu in capacity/allocatable.
 func createPPUNode(t *testing.T, name string, cards int64, labels map[string]string) {
 	t.Helper()
 	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: name, Labels: labels}}
