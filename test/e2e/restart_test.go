@@ -29,7 +29,7 @@ import (
 
 // TestRestartRecoveryFromAnnotations verifies that after a full scheduler
 // process restart the PPU cache is rebuilt from the committed pods'
-// t-head.com/ppu-allocation annotations (ledgerFromNodeInfo over
+// t-head.cn/ppu-allocation annotations (ledgerFromNodeInfo over
 // the informer-rebuilt snapshot), with no inflight state surviving:
 //
 //  1. Two ppu:2 pods fill a 4-card node and commit (bound + annotation).

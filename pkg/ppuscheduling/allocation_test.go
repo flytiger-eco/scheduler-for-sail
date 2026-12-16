@@ -168,7 +168,7 @@ func Test_tryAllocateByTopology(t *testing.T) {
 	assert.Contains(t, err.Error(), "can not find GPU model in node")
 
 	// node with a model but no partition table loaded: rejected as well
-	nodeWithModel := st.MakeNode().Name("test-node").Label("t-head.com/ppu-model", "PPU-TEST").Obj()
+	nodeWithModel := st.MakeNode().Name("test-node").Label("t-head.cn/ppu_model", "PPU-TEST").Obj()
 	minors, err = ppuPlugin.tryAllocateByTopology(pod, &PPUPodState{
 		Request: map[ContainerIndex]v1.ResourceList{
 			0: {PPUResourceName: resource.MustParse("1")},
@@ -193,7 +193,7 @@ func Test_tryAllocateByTopologySelectsFeasiblePartition(t *testing.T) {
 	ppuPlugin.setPartitionIndexer(map[string]GPUPartitionIndexer{
 		"PPU-TEST": GetGPUPartitionIndexer(table),
 	})
-	node := st.MakeNode().Name("test-node").Label("t-head.com/ppu-model", "PPU-TEST").Obj()
+	node := st.MakeNode().Name("test-node").Label("t-head.cn/ppu_model", "PPU-TEST").Obj()
 	pod := st.MakePod().Name("ppu-test").Obj()
 	state := &PPUPodState{
 		Request: map[ContainerIndex]v1.ResourceList{
@@ -242,7 +242,7 @@ func Test_tryAllocateByTopologyBandwidth(t *testing.T) {
 	ppuPlugin.setPartitionIndexer(map[string]GPUPartitionIndexer{
 		"PPU-TEST": GetGPUPartitionIndexer(table),
 	})
-	node := st.MakeNode().Name("test-node").Label("t-head.com/ppu-model", "PPU-TEST").Obj()
+	node := st.MakeNode().Name("test-node").Label("t-head.cn/ppu_model", "PPU-TEST").Obj()
 	pod := st.MakePod().Name("ppu-test").Obj()
 	state := &PPUPodState{
 		Request: map[ContainerIndex]v1.ResourceList{

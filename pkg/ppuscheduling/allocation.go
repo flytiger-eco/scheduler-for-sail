@@ -33,7 +33,7 @@ import (
 // GPUTopologyAllocationKey is the pod annotation carrying the whole-card
 // allocation contract consumed by the node-side components: the allocated card
 // minors per container.
-const GPUTopologyAllocationKey = "t-head.com/ppu-allocation"
+const GPUTopologyAllocationKey = "t-head.cn/ppu-allocation"
 
 type TopologyGPUs []string
 

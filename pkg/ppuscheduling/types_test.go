@@ -47,26 +47,26 @@ func TestGetPodRequest(t *testing.T) {
 			want: map[ContainerIndex]v1.ResourceList{},
 		},
 		{
-			name: "pod with t-head.com/ppu resource",
+			name: "pod with t-head.cn/ppu resource",
 			pod: st.MakePod().Container("container1").
 				Lim(map[v1.ResourceName]string{
-					"t-head.com/ppu": "2",
+					"t-head.cn/ppu": "2",
 				}).Obj(),
 			// whole-card model: no conversion, the request is already a card count
 			want: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("2"),
+					"t-head.cn/ppu": resource.MustParse("2"),
 				},
 			},
 		},
 		{
-			name: "pod with t-head.com/ppu resource of req and limit",
+			name: "pod with t-head.cn/ppu resource of req and limit",
 			pod: st.MakePod().Containers([]v1.Container{
-				st.MakeContainer().Name("container1").Resources(map[v1.ResourceName]string{"t-head.com/ppu": "1"}).Obj(),
+				st.MakeContainer().Name("container1").Resources(map[v1.ResourceName]string{"t-head.cn/ppu": "1"}).Obj(),
 			}).Obj(),
 			want: map[ContainerIndex]v1.ResourceList{
 				0: {
-					"t-head.com/ppu": resource.MustParse("1"),
+					"t-head.cn/ppu": resource.MustParse("1"),
 				},
 			},
 		},
@@ -113,39 +113,39 @@ func TestSumPodRequest(t *testing.T) {
 			name: "single container with GPU resources",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 			},
 			expected: map[v1.ResourceName]int{
-				"t-head.com/ppu": 10,
+				"t-head.cn/ppu": 10,
 			},
 		},
 		{
 			name: "multiple containers with same GPU resources",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 				2: {
-					"t-head.com/ppu": resource.MustParse("5"),
+					"t-head.cn/ppu": resource.MustParse("5"),
 				},
 			},
 			expected: map[v1.ResourceName]int{
-				"t-head.com/ppu": 15,
+				"t-head.cn/ppu": 15,
 			},
 		},
 		{
 			name: "multiple containers summed into one resource",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 				2: {
-					"t-head.com/ppu": resource.MustParse("50"),
+					"t-head.cn/ppu": resource.MustParse("50"),
 				},
 			},
 			expected: map[v1.ResourceName]int{
-				"t-head.com/ppu": 60,
+				"t-head.cn/ppu": 60,
 			},
 		},
 	}
@@ -170,17 +170,17 @@ func TestGetContainerRequestsByResource(t *testing.T) {
 		{
 			name:         "empty request",
 			req:          map[ContainerIndex]v1.ResourceList{},
-			resourceName: "t-head.com/ppu",
+			resourceName: "t-head.cn/ppu",
 			expected:     map[ContainerIndex]int{},
 		},
 		{
 			name: "single container with requested resource",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 			},
-			resourceName: "t-head.com/ppu",
+			resourceName: "t-head.cn/ppu",
 			expected: map[ContainerIndex]int{
 				1: 10,
 			},
@@ -189,13 +189,13 @@ func TestGetContainerRequestsByResource(t *testing.T) {
 			name: "multiple containers with requested resource",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 				2: {
-					"t-head.com/ppu": resource.MustParse("5"),
+					"t-head.cn/ppu": resource.MustParse("5"),
 				},
 			},
-			resourceName: "t-head.com/ppu",
+			resourceName: "t-head.cn/ppu",
 			expected: map[ContainerIndex]int{
 				1: 10,
 				2: 5,
@@ -205,13 +205,13 @@ func TestGetContainerRequestsByResource(t *testing.T) {
 			name: "multiple containers with ppu",
 			req: map[ContainerIndex]v1.ResourceList{
 				1: {
-					"t-head.com/ppu": resource.MustParse("10"),
+					"t-head.cn/ppu": resource.MustParse("10"),
 				},
 				2: {
-					"t-head.com/ppu": resource.MustParse("50"),
+					"t-head.cn/ppu": resource.MustParse("50"),
 				},
 			},
-			resourceName: "t-head.com/ppu",
+			resourceName: "t-head.cn/ppu",
 			expected: map[ContainerIndex]int{
 				1: 10,
 				2: 50,
@@ -234,12 +234,12 @@ func TestPPUPodStateClone(t *testing.T) {
 		Skip: true,
 		Request: map[ContainerIndex]v1.ResourceList{
 			1: {
-				"t-head.com/ppu": resource.MustParse("2"),
+				"t-head.cn/ppu": resource.MustParse("2"),
 			},
 		},
 		InitRequest: map[ContainerIndex]v1.ResourceList{
 			0: {
-				"t-head.com/ppu": resource.MustParse("1"),
+				"t-head.cn/ppu": resource.MustParse("1"),
 			},
 		},
 	}
@@ -330,15 +330,15 @@ func TestNodeCardCount(t *testing.T) {
 func TestMustGetPodRequestsSum(t *testing.T) {
 	pod := st.MakePod().Container("container1").
 		Lim(map[v1.ResourceName]string{
-			"t-head.com/ppu": "2",
+			"t-head.cn/ppu": "2",
 		}).Container("container2").
 		Lim(map[v1.ResourceName]string{
-			"t-head.com/ppu": "1",
+			"t-head.cn/ppu": "1",
 		}).Obj()
 
 	result := MustGetPodRequestsSum(pod)
 	expected := map[v1.ResourceName]int{
-		"t-head.com/ppu": 3,
+		"t-head.cn/ppu": 3,
 	}
 
 	if diff := cmp.Diff(expected, result); diff != "" {
@@ -349,13 +349,13 @@ func TestMustGetPodRequestsSum(t *testing.T) {
 func TestMustGetPodRequest(t *testing.T) {
 	pod := st.MakePod().Container("container1").
 		Lim(map[v1.ResourceName]string{
-			"t-head.com/ppu": "2",
+			"t-head.cn/ppu": "2",
 		}).Obj()
 
 	result := MustGetPodRequest(pod)
 	expected := map[ContainerIndex]v1.ResourceList{
 		1: {
-			"t-head.com/ppu": resource.MustParse("2"),
+			"t-head.cn/ppu": resource.MustParse("2"),
 		},
 	}
 
@@ -520,7 +520,7 @@ func TestGetGPUPartitionSpec(t *testing.T) {
 	specJSON, _ := json.Marshal(specData)
 
 	annotations := map[string]string{
-		"t-head.com/ppu-partition-spec": string(specJSON),
+		"t-head.cn/ppu-partition-spec": string(specJSON),
 	}
 
 	spec, err := GetGPUPartitionSpec(annotations)
@@ -536,7 +536,7 @@ func TestGetGPUPartitionSpec(t *testing.T) {
 
 	// Test with invalid JSON
 	invalidAnnotations := map[string]string{
-		"t-head.com/ppu-partition-spec": "invalid-json",
+		"t-head.cn/ppu-partition-spec": "invalid-json",
 	}
 
 	spec, err = GetGPUPartitionSpec(invalidAnnotations)
@@ -550,7 +550,7 @@ func TestGetGPUPartitionSpec(t *testing.T) {
 	specJSONEmptyPolicy, _ := json.Marshal(specDataEmptyPolicy)
 
 	annotationsEmptyPolicy := map[string]string{
-		"t-head.com/ppu-partition-spec": string(specJSONEmptyPolicy),
+		"t-head.cn/ppu-partition-spec": string(specJSONEmptyPolicy),
 	}
 
 	spec, err = GetGPUPartitionSpec(annotationsEmptyPolicy)
@@ -560,12 +560,12 @@ func TestGetGPUPartitionSpec(t *testing.T) {
 }
 
 func TestGetGPUPartitionModelFromNode(t *testing.T) {
-	// Test with t-head.com/ppu-name label
+	// Test with t-head.cn/ppu_name label
 	nodeWithPpuName := &v1.Node{
 		ObjectMeta: metav1.ObjectMeta{
 			Labels: map[string]string{
-				"t-head.com/ppu-name":  "A100",
-				"t-head.com/ppu-model": "V100",
+				"t-head.cn/ppu_name":  "A100",
+				"t-head.cn/ppu_model": "V100",
 			},
 		},
 	}
@@ -573,11 +573,11 @@ func TestGetGPUPartitionModelFromNode(t *testing.T) {
 	model := GetGPUPartitionModelFromNode(nodeWithPpuName)
 	assert.Equal(t, "A100", model)
 
-	// Test with only t-head.com/ppu-model label
+	// Test with only t-head.cn/ppu_model label
 	nodeWithGpuModel := &v1.Node{
 		ObjectMeta: metav1.ObjectMeta{
 			Labels: map[string]string{
-				"t-head.com/ppu-model": "V100",
+				"t-head.cn/ppu_model": "V100",
 			},
 		},
 	}
@@ -600,17 +600,17 @@ func TestGetGPUPartitionModelFromNode(t *testing.T) {
 
 func TestGetPodInitRequest(t *testing.T) {
 	pod := st.MakePod().Containers([]v1.Container{
-		st.MakeContainer().Name("app-1").Resources(map[v1.ResourceName]string{"t-head.com/ppu": "1"}).Obj(),
+		st.MakeContainer().Name("app-1").Resources(map[v1.ResourceName]string{"t-head.cn/ppu": "1"}).Obj(),
 	}).Obj()
 	pod.Spec.InitContainers = []v1.Container{
-		st.MakeContainer().Name("init-1").Resources(map[v1.ResourceName]string{"t-head.com/ppu": "2"}).Obj(),
+		st.MakeContainer().Name("init-1").Resources(map[v1.ResourceName]string{"t-head.cn/ppu": "2"}).Obj(),
 		st.MakeContainer().Name("init-2").Obj(), // no ppu request
 	}
 
 	got, err := GetPodInitRequest(pod)
 	assert.NoError(t, err)
 	expected := map[ContainerIndex]v1.ResourceList{
-		0: {"t-head.com/ppu": resource.MustParse("2")},
+		0: {"t-head.cn/ppu": resource.MustParse("2")},
 	}
 	if diff := cmp.Diff(expected, got); diff != "" {
 		t.Errorf("GetPodInitRequest() mismatch (-want +got):\n%s", diff)
@@ -618,7 +618,7 @@ func TestGetPodInitRequest(t *testing.T) {
 
 	// app requests keep their own independent index space
 	appExpected := map[ContainerIndex]v1.ResourceList{
-		0: {"t-head.com/ppu": resource.MustParse("1")},
+		0: {"t-head.cn/ppu": resource.MustParse("1")},
 	}
 	if diff := cmp.Diff(appExpected, MustGetPodRequest(pod)); diff != "" {
 		t.Errorf("GetPodRequest() with init containers mismatch (-want +got):\n%s", diff)
@@ -693,12 +693,12 @@ func TestTotalCards(t *testing.T) {
 func TestMustGetPodRequestsSumWithInit(t *testing.T) {
 	// init request larger than the app sum dominates the effective request
 	pod := st.MakePod().Containers([]v1.Container{
-		st.MakeContainer().Name("app-1").Resources(map[v1.ResourceName]string{"t-head.com/ppu": "1"}).Obj(),
+		st.MakeContainer().Name("app-1").Resources(map[v1.ResourceName]string{"t-head.cn/ppu": "1"}).Obj(),
 	}).Obj()
 	pod.Spec.InitContainers = []v1.Container{
-		st.MakeContainer().Name("init-1").Resources(map[v1.ResourceName]string{"t-head.com/ppu": "2"}).Obj(),
+		st.MakeContainer().Name("init-1").Resources(map[v1.ResourceName]string{"t-head.cn/ppu": "2"}).Obj(),
 	}
-	expected := map[v1.ResourceName]int{"t-head.com/ppu": 2}
+	expected := map[v1.ResourceName]int{"t-head.cn/ppu": 2}
 	if diff := cmp.Diff(expected, MustGetPodRequestsSum(pod)); diff != "" {
 		t.Errorf("MustGetPodRequestsSum() mismatch (-want +got):\n%s", diff)
 	}

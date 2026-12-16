@@ -8,7 +8,7 @@ partition-topology awareness and integrates the native k8s 1.37 gang scheduling
 ## Features
 
 - **Whole-card allocation** — SAIL cards are modeled as integer units under the
-  extended resource `t-head.com/ppu`; no fractional/memory sharing and no
+  extended resource `t-head.cn/ppu`; no fractional/memory sharing and no
   percentage conversion. Nodes advertise their card count in `capacity` under
   the same resource name.
 - **Partition-table topology awareness** — for models with a partition table,
@@ -36,8 +36,8 @@ plugin, `ppuscheduling`, registered via `app.WithPlugin`. The plugin implements
 the `PreFilter`, `Filter`, `PreScore`, `Score`, `Reserve`/`Unreserve` and
 `PreBind` extension points:
 
-- **PreFilter** — collects the pod's per-container `t-head.com/ppu` requests
-  and parses the optional `t-head.com/ppu-partition-spec` annotation. App
+- **PreFilter** — collects the pod's per-container `t-head.cn/ppu` requests
+  and parses the optional `t-head.cn/ppu-partition-spec` annotation. App
   container requests are summed, init containers are evaluated with standard
   Kubernetes effective-request semantics (`max(sum(app), max(init))`).
 - **Filter** — checks that the node has enough free whole cards for the request.
@@ -51,7 +51,7 @@ the `PreFilter`, `Filter`, `PreScore`, `Score`, `Reserve`/`Unreserve` and
 - Kubernetes >= 1.37 (built against `k8s.io/kubernetes` v1.37.3).
 - Go >= 1.26.11 (see `go.mod`). Dependencies are vendored for reproducible
   offline builds (`-mod=vendor`).
-- SAIL nodes advertising the `t-head.com/ppu` extended resource (e.g. via the
+- SAIL nodes advertising the `t-head.cn/ppu` extended resource (e.g. via the
   companion `device-plugin-for-sail`), and labeled with their model.
 - The `GenericWorkload` feature gate must be enabled to use native gang
   scheduling — on the scheduler (`--feature-gates=GenericWorkload=true`) and
@@ -116,19 +116,19 @@ scheduling needs no profile entry. `QueueSort` stays at the default
 
 | Name | Value | Role |
 |---|---|---|
-| Extended resource | `t-head.com/ppu` | Whole SAIL cards requested in pod `resources.limits` and advertised in node `capacity`/`allocatable` |
-| Pod annotation | `t-head.com/ppu-partition-spec` | Optional partition request: `{"allocatePolicy":"BestEffort"\|"Restricted","ringBusBandwidth":"<quantity>"}` |
-| Pod annotation | `t-head.com/ppu-allocation` | Set by the scheduler at PreBind; records the committed whole-card allocation (card minors per container) and survives scheduler restarts |
-| Pod annotation | `t-head.com/ppu-assume-time` | Set by the scheduler at PreBind; records the assume timestamp (nanoseconds) |
-| Pod annotation | `t-head.com/ppu-assigned` | Set to `"false"` by the scheduler at PreBind; a downstream component (e.g. the device plugin) may flip it to `"true"` once the cards are attached |
-| Node label | `t-head.com/ppu-name` | SAIL model name (preferred), used to look up the partition table |
-| Node label | `t-head.com/ppu-model` | SAIL model name (fallback when `ppu-name` is absent) |
+| Extended resource | `t-head.cn/ppu` | Whole SAIL cards requested in pod `resources.limits` and advertised in node `capacity`/`allocatable` |
+| Pod annotation | `t-head.cn/ppu-partition-spec` | Optional partition request: `{"allocatePolicy":"BestEffort"\|"Restricted","ringBusBandwidth":"<quantity>"}` |
+| Pod annotation | `t-head.cn/ppu-allocation` | Set by the scheduler at PreBind; records the committed whole-card allocation (card minors per container) and survives scheduler restarts |
+| Pod annotation | `t-head.cn/ppu-assume-time` | Set by the scheduler at PreBind; records the assume timestamp (nanoseconds) |
+| Pod annotation | `t-head.cn/ppu-assigned` | Set to `"false"` by the scheduler at PreBind; a downstream component (e.g. the device plugin) may flip it to `"true"` once the cards are attached |
+| Node label | `t-head.cn/ppu_name` | SAIL model name (preferred), used to look up the partition table |
+| Node label | `t-head.cn/ppu_model` | SAIL model name (fallback when `ppu_name` is absent) |
 | Node label | `node.gpu.placement` | Per-node override of the placement strategy: `binpack` \| `spread` |
 
 ### Partition table (`kube-system/ppu-topology-config`)
 
 A `ConfigMap` with key `DeviceManagerConf` holding a JSON `modelsToPartitionTable`,
-keyed by model name (matching `t-head.com/ppu-name`/`ppu-model`). Each entry maps
+keyed by model name (matching `t-head.cn/ppu_name`/`ppu_model`). Each entry maps
 a card count to candidate partitions:
 
 ```json

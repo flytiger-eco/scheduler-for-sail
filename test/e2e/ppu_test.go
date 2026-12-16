@@ -83,13 +83,13 @@ func TestPartitionTopology(t *testing.T) {
 	upsertTopologyConfigMap(t, model, table)
 
 	node := "e2e-topo-" + randSuffix()
-	createPPUNode(t, node, 8, map[string]string{"t-head.com/ppu-name": model})
+	createPPUNode(t, node, 8, map[string]string{"t-head.cn/ppu_name": model})
 
 	spec, _ := json.Marshal(ppuscheduling.GPUPartitionSpec{
 		AllocatePolicy: ppuscheduling.GPUPartitionAllocatePolicyRestricted,
 	})
 	createPod(t, newPPUPod(ns, "topo-2", []int64{2}, nil, "", map[string]string{
-		"t-head.com/ppu-partition-spec": string(spec),
+		"t-head.cn/ppu-partition-spec": string(spec),
 	}))
 	pod, info := waitPodBound(t, ns, "topo-2", bindTimeout)
 	if pod.Spec.NodeName != node {
@@ -110,14 +110,14 @@ func TestPartitionFallbackUnknownModel(t *testing.T) {
 	ns := newNamespace(t)
 	node := "e2e-fallback-" + randSuffix()
 	createPPUNode(t, node, 8, map[string]string{
-		"t-head.com/ppu-model": "model-without-partition-table",
+		"t-head.cn/ppu_model": "model-without-partition-table",
 	})
 
 	spec, _ := json.Marshal(ppuscheduling.GPUPartitionSpec{
 		AllocatePolicy: ppuscheduling.GPUPartitionAllocatePolicyRestricted,
 	})
 	createPod(t, newPPUPod(ns, "fallback-2", []int64{2}, nil, "", map[string]string{
-		"t-head.com/ppu-partition-spec": string(spec),
+		"t-head.cn/ppu-partition-spec": string(spec),
 	}))
 	pod, info := waitPodBound(t, ns, "fallback-2", bindTimeout)
 	if pod.Spec.NodeName != node {
