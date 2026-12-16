@@ -12,8 +12,9 @@ partition-topology awareness and integrates the native k8s 1.37 gang scheduling
   percentage conversion. Nodes advertise their card count in `capacity` under
   the same resource name.
 - **Partition-table topology awareness** — for models with a partition table,
-  the scheduler selects the highest-scoring card partition (by `allocationScore`,
-  then `ringBusBandwidth`) whose device indices are free, so a job lands on a
+  the scheduler selects a feasible card partition (free devices, meeting the
+  requested `ringBusBandwidth` minimum, and from the first feasible
+  `allocationScore` tier) whose device indices are free, so a job lands on a
   topologically aligned card set.
 - **binpack / spread placement** — node-level strategy prefers fuller nodes
   (`binpack`, default) or emptier nodes (`spread`), configurable globally and
@@ -35,8 +36,10 @@ plugin, `ppuscheduling`, registered via `app.WithPlugin`. The plugin implements
 the `PreFilter`, `Filter`, `PreScore`, `Score`, `Reserve`/`Unreserve` and
 `PreBind` extension points:
 
-- **PreFilter** — sums the pod's per-container (and init-container) `t-head.com/ppu`
-  requests and parses the optional `t-head.com/ppu-partition-spec` annotation.
+- **PreFilter** — collects the pod's per-container `t-head.com/ppu` requests
+  and parses the optional `t-head.com/ppu-partition-spec` annotation. App
+  container requests are summed, init containers are evaluated with standard
+  Kubernetes effective-request semantics (`max(sum(app), max(init))`).
 - **Filter** — checks that the node has enough free whole cards for the request.
 - **Score** — counts the node's free whole cards and prefers fuller (binpack) or
   emptier (spread) nodes.
@@ -50,8 +53,12 @@ the `PreFilter`, `Filter`, `PreScore`, `Score`, `Reserve`/`Unreserve` and
   offline builds (`-mod=vendor`).
 - SAIL nodes advertising the `t-head.com/ppu` extended resource (e.g. via the
   companion `device-plugin-for-sail`), and labeled with their model.
-- The `GenericWorkload` feature gate must be enabled on the scheduler
-  (`--feature-gates=GenericWorkload=true`) to use native gang scheduling.
+- The `GenericWorkload` feature gate must be enabled to use native gang
+  scheduling — on the scheduler (`--feature-gates=GenericWorkload=true`) and
+  on the kube-apiserver, which also needs to serve the scheduling API group
+  (`--runtime-config=scheduling.k8s.io/v1beta1=true`). The gate controls
+  serving the native PodGroup/Workload APIs; enabling it on the scheduler
+  alone is not sufficient.
 
 ## Build and test
 
@@ -137,17 +144,20 @@ a card count to candidate partitions:
 }
 ```
 
-- `allocationScore` — higher scores are preferred; the highest-scoring free
-  partition wins.
-- `ringBusBandwidth` — tie-breaker among equal-score partitions.
+- `allocationScore` — score tiers are evaluated in ascending order of
+  `allocationScore`; the first tier with a feasible partition wins.
+- `ringBusBandwidth` — minimum feasibility filter: when the pod's
+  `ppu-partition-spec` requests a `ringBusBandwidth`, partitions with a lower
+  bandwidth are excluded from consideration.
 - `allocatePolicy` (from the pod annotation):
-  - `BestEffort` (default) — try to pursue a partition with a higher
-    `allocationScore`, but fall back to any free whole cards.
-  - `Restricted` — only partitions with the top `allocationScore` are
-    considered.
+  - `BestEffort` (default) — try the lowest-`allocationScore` tier first and
+    move up until a feasible partition is found.
+  - `Restricted` — only the lowest-`allocationScore` tier is considered.
 
-Models with no partition-table entry, or requests with no matching partition,
-degrade gracefully to plain binpack/spread whole-card allocation. See
+Nodes whose model has no partition-table entry fall back to plain
+binpack/spread whole-card allocation. When a table is loaded, a request with
+no feasible partition makes the pod unschedulable on that node (it does not
+degrade to plain allocation). See
 [`deploy/ppu-topology-config-example.yaml`](deploy/ppu-topology-config-example.yaml)
 for a full example.
 
