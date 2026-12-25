@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/flytiger-eco/scheduler-for-sail
+  # Defaults to the exact image tag recorded in the packaged Chart.yaml.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+scheduler:
+  name: scheduler-for-sail
+  strategy: binpack
+  verbosity: 4
+
+priorityClassName: system-cluster-critical
+nodeSelector:
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
+  - key: node-role.kubernetes.io/master
+    operator: Exists
+    effect: NoSchedule
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
