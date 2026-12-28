@@ -74,7 +74,58 @@ Building and unit-testing require neither SAIL hardware nor a cluster. The e2e
 suite spins up a real `envtest` apiserver (etcd + kube-apiserver with
 `GenericWorkload=true`) and launches the locally built scheduler against it.
 
+## Release
+
+Push a new version tag on a commit already merged into `main`. For example,
+after merging the release workflow, choose an unused version and run:
+
+```bash
+git fetch origin main
+git tag v0.1.0 origin/main
+git push origin v0.1.0
+```
+
+The [release workflow](.github/workflows/release.yml) accepts `vX.Y.Z` and
+prerelease tags such as `v0.1.0-rc.1`. It uses the repository's `GITHUB_TOKEN`
+with `packages: write` and `contents: write`. For `v0.1.0` it:
+
+1. Lints and packages the chart, then verifies the default image in the rendered Deployment.
+2. Builds the Linux amd64 image and scans it with Trivy. Fixable HIGH or CRITICAL
+   findings block publication.
+3. Pushes `ghcr.io/flytiger-eco/scheduler-for-sail:v0.1.0-<short-sha>` and
+   publishes chart version `0.1.0` to GHCR. The chart's `appVersion` is the
+   exact image tag, including the first seven characters of the commit SHA.
+4. Pulls the chart back, verifies it byte for byte and attaches
+   `scheduler-for-sail-0.1.0.tgz` to the GitHub Release.
+
+Branch pushes and pull requests only run checks. After the first release,
+check both GHCR packages' visibility if users need anonymous pulls.
+
 ## Deploy
+
+### Helm
+
+Use a published chart version, for example:
+
+```bash
+helm upgrade --install scheduler-for-sail \
+  oci://ghcr.io/flytiger-eco/helm-charts/scheduler-for-sail \
+  --namespace kube-system --version 0.1.0
+```
+
+The [chart defaults](deploy/helm/scheduler-for-sail/values.yaml) enable
+`GenericWorkload` and use the `scheduler-for-sail` profile. Set
+`--set scheduler.strategy=spread` to change placement. To install from a
+checkout, use `./deploy/helm/scheduler-for-sail` and set `image.repository`
+and `image.tag` to an available image. Releases do not publish `latest`.
+
+The chart binds the Kubernetes `system:kube-scheduler` and
+`system:volume-scheduler` roles and adds permissions for the PPU plugin and
+leader election. The optional [partition table](deploy/ppu-topology-config-example.yaml)
+is managed separately in `kube-system`. Use only one deployment method per
+scheduler profile.
+
+### Kubernetes manifests
 
 Manifests live in [`deploy/`](deploy):
 
@@ -168,6 +219,7 @@ cmd/scheduler/        Scheduler entrypoint (registers the ppuscheduling plugin)
 pkg/ppuscheduling/    The out-of-tree plugin: types, allocation, ledger, events, plugin
 test/e2e/             envtest-based end-to-end tests (gang, preemption, restart)
 deploy/               RBAC, scheduler config, deployment, partition-table example
+deploy/helm/          Helm chart for the scheduler
 hack/                 Dependency pinning and vendor dev-dependency stripping
 vendor/               Vendored dependencies (reproducible offline builds)
 ```

@@ -1,0 +1,8 @@
+apiVersion: v2
+name: scheduler-for-sail
+description: Topology-aware Kubernetes scheduler for SAIL accelerators
+type: application
+version: 0.0.0
+appVersion: "latest"
+sources:
+  - https://github.com/flytiger-eco/scheduler-for-sail

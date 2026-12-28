@@ -13,6 +13,17 @@ env:
   GO_VERSION: "1.26.11"
 
 jobs:
+  chart:
+    name: Helm Chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with:
+          version: v3.21.4
+      - name: Lint, package and render a test release
+        run: bash hack/package-chart.sh v0.0.0-ci "ghcr.io/${GITHUB_REPOSITORY,,}" "$GITHUB_SHA" "$RUNNER_TEMP/chart"
+
   build-test:
     name: Build & Unit Test
     runs-on: ubuntu-latest
