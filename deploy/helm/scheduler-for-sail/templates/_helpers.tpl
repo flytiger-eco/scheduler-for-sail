@@ -37,7 +37,11 @@ a single term is created from them.
 {{- $_ := set $term "matchExpressions" (concat ($term.matchExpressions | default list) $exprs) -}}
 {{- end -}}
 {{- else -}}
-{{- $local = dict "nodeAffinity" (dict "requiredDuringSchedulingIgnoredDuringExecution" (dict "nodeSelectorTerms" (list (dict "matchExpressions" $exprs)))) -}}
+{{/* No local required terms: preserve any other local affinity content
+     (preferred rules, anti-affinity) and only add the required section. */}}
+{{- $na := dig "nodeAffinity" dict $local -}}
+{{- $_ := set $na "requiredDuringSchedulingIgnoredDuringExecution" (dict "nodeSelectorTerms" (list (dict "matchExpressions" $exprs))) -}}
+{{- $_ := set $local "nodeAffinity" $na -}}
 {{- end -}}
 {{- end -}}
 {{- if $local }}{{ toYaml $local }}{{ end -}}
