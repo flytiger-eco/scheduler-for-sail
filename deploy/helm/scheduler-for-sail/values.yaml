@@ -13,9 +13,14 @@ scheduler:
   verbosity: 4
 
 priorityClassName: system-cluster-critical
-nodeSelector:
-  kubernetes.io/os: linux
-  kubernetes.io/arch: amd64
+# Empty by default: the chart ships placement-neutral and the deploying side
+# (e.g. the sail-infra-stack bundle) owns placement.
+nodeSelector: {}
+# Pod affinity. Empty by default.
+affinity: {}
+# When true, the scheduler ignores the umbrella chart's stack-level
+# global.nodeSelector / global.nodeAffinity placement values entirely.
+ignoreGlobalNodePlacement: false
 tolerations:
   - key: node-role.kubernetes.io/control-plane
     operator: Exists

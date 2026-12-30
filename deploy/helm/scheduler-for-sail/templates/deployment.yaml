@@ -23,8 +23,14 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "scheduler-for-sail.stackNodeSelector" . }}
       nodeSelector:
-        {{- toYaml .Values.nodeSelector | nindent 8 }}
+        {{- . | nindent 8 }}
+      {{- end }}
+      {{- with include "scheduler-for-sail.stackAffinity" . }}
+      affinity:
+        {{- . | nindent 8 }}
+      {{- end }}
       tolerations:
         {{- toYaml .Values.tolerations | nindent 8 }}
       containers:
